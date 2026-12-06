@@ -8,6 +8,11 @@ def read_lines(filename: PathLike):
     with path.open() as f:
         return [line.strip() for line in f]
 
+def read_int_lines(filename: PathLike):
+    path = Path(filename)
+    with path.open() as f:
+        return [int(line.strip()) for line in f]
+
 def read_lines_raw(filename: PathLike):
     path = Path(filename)
     with path.open() as f:

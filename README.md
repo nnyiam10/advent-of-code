@@ -3,7 +3,7 @@ This contains my solutions across multiple years of AoC. Mainly for my own pract
 
 | Year | Stars | Language | Status |
 |------|-------|----------|--------|
-| [2026](./aoc/2026) | — | Python | In Progress |
+| [2026](./aoc/2026) | ⭐ 2 | Python | In Progress |
 | [2025](./aoc/2025) | ⭐ 21 | Python | In Progress |
 | 2024 | — | TBD | Planned |
 | 2023 | — | TBD | Planned |
