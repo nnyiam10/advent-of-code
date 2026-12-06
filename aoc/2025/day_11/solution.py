@@ -1,7 +1,13 @@
-from pathlib import Path
-from aoc.utils.parsing import read_lines
 from collections import defaultdict
 from functools import cache
+
+
+from aoc.utils.parsing import stripped_lines
+
+
+def parse(text):
+    return stripped_lines(text)
+
 
 def create_graph(puzzle_input):
     graph = defaultdict(list)
@@ -37,14 +43,3 @@ def part2(puzzle_input):
             return 1 if mask == 3 else 0
         return sum(count(v, mask) for v in graph.get(u, []))
     return count("svr", 0)
-
-
-def main():
-    input_path = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines(input_path)
-
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-if __name__ == "__main__":
-    main()

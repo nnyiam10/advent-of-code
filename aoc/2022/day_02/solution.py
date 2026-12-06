@@ -3,8 +3,13 @@ Advent of Code 2022
 --- Day 2: Rock Paper Scissors ---
 """
 
-from pathlib import Path
-from aoc.utils.parsing import read_lines
+
+from aoc.utils.parsing import stripped_lines
+
+
+def parse(text):
+    return stripped_lines(text)
+
 
 def part1(puzzle_input):
     shape_score = {'X': 1, 'Y': 2, 'Z': 3}
@@ -23,13 +28,3 @@ def part2(puzzle_input):
     }
     your_score = {'X': 0, 'Y': 3, 'Z': 6}
     return sum(opposite_shape_score[opponent][you] + your_score[you] for opponent, you in map(str.split, puzzle_input))
-
-def main():
-    filename = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines(filename)
-
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-if __name__ == "__main__":
-    main()

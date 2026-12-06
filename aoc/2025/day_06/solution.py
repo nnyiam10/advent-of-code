@@ -3,15 +3,21 @@ Advent of Code 2025
 --- Day 6: Trash Compactor ---
 """
 
-from pathlib import Path
-from aoc.utils.parsing import read_text_grid_from_file, read_text_grid_from_file_with_split
+
+from aoc.utils.parsing import character_grid
+
+
+def parse(text):
+    return [line.split() for line in text.splitlines()], character_grid(text)
+
 
 OPERATIONS = {
     '+': lambda x, y: x + y,
     '*': lambda x, y: x * y,
 }
 
-def part1(puzzle_input):
+def part1(grids):
+    puzzle_input, _ = grids
     nums = [int(num) for num in puzzle_input[0]]
     m, n = len(puzzle_input)-1, len(puzzle_input[0])
     for i in range(1, m):
@@ -21,7 +27,8 @@ def part1(puzzle_input):
     return sum(nums)
 
 
-def part2(puzzle_input):
+def part2(grids):
+    _, puzzle_input = grids
     m, n = len(puzzle_input), len(puzzle_input[0])
     nums = []
     curr_op = None
@@ -44,15 +51,3 @@ def part2(puzzle_input):
                 num_str += puzzle_input[i][j]
     nums.append(num)
     return sum(nums)
-
-
-def main():
-    input_path = Path(__file__).parent / "input.txt"
-    puzzle_input = read_text_grid_from_file_with_split(input_path)
-    puzzle_input_2 = read_text_grid_from_file(input_path)
-
-    print(part1(puzzle_input))
-    print(part2(puzzle_input_2))
-
-if __name__ == "__main__":
-    main()

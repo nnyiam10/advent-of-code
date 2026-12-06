@@ -2,8 +2,11 @@
 Advent of Code 2022
 --- Day 8: Treetop Tree House ---
 """
-from pathlib import Path
-from aoc.utils.parsing import read_grid_from_file
+
+
+def parse(text):
+    return [[int(char) for char in line.strip()] for line in text.splitlines()]
+
 
 def part1(puzzle_input):
     rows, cols = len(puzzle_input), len(puzzle_input[0])
@@ -55,14 +58,3 @@ def part2(puzzle_input):
             
             max_scenic_score = max(max_scenic_score, scenic_score)
     return max_scenic_score
-        
-def main():
-    filename = Path(__file__).parent / "input.txt"
-    puzzle_input = read_grid_from_file(filename)
-    
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-
-if __name__ == "__main__":
-    main()

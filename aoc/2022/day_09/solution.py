@@ -3,8 +3,6 @@ Advent of Code 2022
 --- Day 9: Rope Bridge ---
 """
 
-from pathlib import Path
-from aoc.utils.parsing  import read_lines
 
 DIR_TO_TUPLE = {
     "U" : (0, 1),
@@ -12,6 +10,14 @@ DIR_TO_TUPLE = {
     "L" : (-1, 0), 
     "R" : (1, 0)
 }
+
+
+from aoc.utils.parsing import stripped_lines
+
+
+def parse(text):
+    return stripped_lines(text)
+
 
 def is_adjacent(p1, p2):
     x1, y1 = p1
@@ -41,16 +47,10 @@ def unique_positions(puzzle_input, n):
             visited.add(rope[-1])
     return len(visited)
 
-def main():
-    filename = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines(filename)
 
-    # Part 1
-    print(unique_positions(puzzle_input, 2))
-
-    # Part 2
-    print(unique_positions(puzzle_input, 10))
+def part1(puzzle_input):
+    return unique_positions(puzzle_input, 2)
 
 
-if __name__ == "__main__":
-    main()
+def part2(puzzle_input):
+    return unique_positions(puzzle_input, 10)

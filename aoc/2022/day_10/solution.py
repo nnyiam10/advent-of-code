@@ -3,8 +3,13 @@ Advent of Code 2022
 --- Day 10: Cathode-Ray Tube ---
 """
 
-from pathlib import Path
-from aoc.utils.parsing import read_lines
+
+from aoc.utils.parsing import stripped_lines
+
+
+def parse(text):
+    return stripped_lines(text)
+
 
 def crt(puzzle_input, part=1):
     x = 1
@@ -52,19 +57,10 @@ def crt(puzzle_input, part=1):
     
     return signal_strength if part == 1 else screen
 
-           
-def main():
-    filename = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines(filename)
 
-    # Part 1
-    print(crt(puzzle_input, 1))
-
-    # Part 2
-    screen = crt(puzzle_input, 2)
-    for row in screen:
-        print(row)
+def part1(puzzle_input):
+    return crt(puzzle_input, 1)
 
 
-if __name__ == "__main__":
-    main()
+def part2(puzzle_input):
+    return "\n".join(crt(puzzle_input, 2))

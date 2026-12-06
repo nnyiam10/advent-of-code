@@ -1,6 +1,12 @@
-from pathlib import Path
-from aoc.utils.parsing import read_lines
 from collections import deque
+
+
+from aoc.utils.parsing import stripped_lines
+
+
+def parse(text):
+    return stripped_lines(text)
+
 
 def bfs(start, expected, toggles):
     seen = set()
@@ -41,14 +47,3 @@ def part1(puzzle_input):
 
 def part2(puzzle_input):
     pass
-
-
-def main():
-    input_path = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines(input_path)
-
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-if __name__ == "__main__":
-    main()

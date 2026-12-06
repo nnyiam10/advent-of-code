@@ -3,8 +3,13 @@ Advent of Code 2025
 --- Day 1: Secret Entrance ---
 """
 
-from pathlib import Path
-from aoc.utils.parsing import read_lines
+
+from aoc.utils.parsing import stripped_lines
+
+
+def parse(text):
+    return stripped_lines(text)
+
 
 def part1(puzzle_input):
     curr = 50
@@ -37,14 +42,3 @@ def part2(puzzle_input):
                     times_at_zero += 1 + (amount - curr) // 100
             curr = (curr - amount) % 100
     return times_at_zero
-
-
-def main():
-    input_path = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines(input_path)
-
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-if __name__ == "__main__":
-    main()

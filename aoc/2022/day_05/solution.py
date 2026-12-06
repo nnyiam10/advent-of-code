@@ -3,8 +3,10 @@ Advent of Code 2022
 --- Day 5: Supply Stacks ---
 """
 
-from pathlib import Path
-from aoc.utils.parsing import read_lines_raw
+
+def parse(text):
+    return text.splitlines(keepends=True)
+
 
 def arrange_creates(puzzle_input):
     row_length = len(puzzle_input[0])
@@ -40,13 +42,3 @@ def part1(puzzle_input):
 def part2(puzzle_input):
     updated_input, crates = arrange_creates(puzzle_input)
     return instructions(updated_input, crates, 2)
-    
-def main():
-    filename = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines_raw(filename)
-    
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-if __name__ == "__main__":
-    main()

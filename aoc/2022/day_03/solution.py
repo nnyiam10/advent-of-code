@@ -3,8 +3,13 @@ Advent of Code 2022
 --- Day 3: Rucksack Reorganization ---
 """
 
-from pathlib import Path
-from aoc.utils.parsing import read_lines
+
+from aoc.utils.parsing import stripped_lines
+
+
+def parse(text):
+    return stripped_lines(text)
+
 
 def priority(letter):
     return ord(letter) - 38 if letter.isupper() else ord(letter) - 96
@@ -26,13 +31,3 @@ def part2(puzzle_input):
         common = s1.intersection(s2, s3)
         total_priority += priority(common.pop())
     return total_priority
-
-def main():
-    filename = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines(filename)
-
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-if __name__ == "__main__":
-    main()

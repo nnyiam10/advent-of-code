@@ -3,8 +3,10 @@ Advent of Code 2022
 --- Day 6: Tuning Trouble ---
 """
 
-from pathlib import Path
-from aoc.utils.parsing import read_raw
+
+def parse(text):
+    return text.strip()
+
 
 def parts(puzzle_input, part=1):
     seen = set()
@@ -23,12 +25,10 @@ def parts(puzzle_input, part=1):
         else:
             seen.add(puzzle_input[r])
 
-def main():
-    filename = Path(__file__).parent / "input.txt"
-    puzzle_input = read_raw(filename)
 
-    print(parts(puzzle_input, 1))
-    print(parts(puzzle_input, 2))
+def part1(puzzle_input):
+    return parts(puzzle_input, 1)
 
-if __name__ == "__main__":
-    main()
+
+def part2(puzzle_input):
+    return parts(puzzle_input, 2)

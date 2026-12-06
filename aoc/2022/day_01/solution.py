@@ -3,9 +3,15 @@ Advent of Code 2022
 --- Day 1: Calorie Counting ---
 """
 
-from pathlib import Path
 from heapq import nlargest
-from aoc.utils.parsing import read_lines
+
+
+from aoc.utils.parsing import stripped_lines
+
+
+def parse(text):
+    return stripped_lines(text)
+
 
 def top_three(input):
     calorie_totals = []
@@ -22,15 +28,10 @@ def top_three(input):
         calorie_totals.append(curr_cals)
     return nlargest(3, calorie_totals)
 
-def main():
-    filename = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines(filename)
 
-    #Part 1
-    print(max(top_three(puzzle_input)))
+def part1(puzzle_input):
+    return max(top_three(puzzle_input))
 
-    # Part 2
-    print(sum(top_three(puzzle_input)))
 
-if __name__ == "__main__":
-    main()
+def part2(puzzle_input):
+    return sum(top_three(puzzle_input))

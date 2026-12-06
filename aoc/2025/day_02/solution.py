@@ -3,8 +3,10 @@ Advent of Code 2025
 --- Day 2: Gift Shop ---
 """
 
-from pathlib import Path
-from aoc.utils.parsing import read_raw
+
+def parse(text):
+    return text.strip()
+
 
 def part1(puzzle_input):
     ranges = puzzle_input.split(",")
@@ -40,14 +42,3 @@ def part2(puzzle_input):
             if is_repeated(str_val):
                 total += val
     return total
-
-
-def main():
-    input_path = Path(__file__).parent / "input.txt"
-    puzzle_input = read_raw(input_path)
-
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-if __name__ == "__main__":
-    main()

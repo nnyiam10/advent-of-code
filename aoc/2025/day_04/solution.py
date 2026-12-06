@@ -3,8 +3,13 @@ Advent of Code 2025
 --- Day 4: Printing Department ---
 """
 
-from pathlib import Path
-from aoc.utils.parsing import read_text_grid_from_file
+
+from aoc.utils.parsing import character_grid
+
+
+def parse(text):
+    return character_grid(text)
+
 
 def part1(puzzle_input):
     total = 0
@@ -50,14 +55,3 @@ def part2(puzzle_input):
         if first_pass:
             first_pass = False
     return total
-        
-
-def main():
-    input_path = Path(__file__).parent / "input.txt"
-    puzzle_input = read_text_grid_from_file(input_path)
-
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-if __name__ == "__main__":
-    main()

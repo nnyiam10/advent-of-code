@@ -1,5 +1,9 @@
-from pathlib import Path
-from aoc.utils.parsing import read_lines
+from aoc.utils.parsing import stripped_lines
+
+
+def parse(text):
+    return stripped_lines(text)
+
 
 def part1(puzzle_input):
     n = len(puzzle_input)
@@ -42,14 +46,3 @@ def part2(puzzle_input):
             if curr_area > max_area and not intersects_with_boundary(x1, y1, x2, y2, boundary_edges):
                 max_area = max(max_area, curr_area)
     return max_area
-
-
-def main():
-    input_path = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines(input_path)
-
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-if __name__ == "__main__":
-    main()

@@ -3,9 +3,15 @@ Advent of Code 2022
 --- Day 7: No Space Left On Device ---
 """
 
-from pathlib import Path
 from collections import defaultdict
-from aoc.utils.parsing import read_lines
+
+
+from aoc.utils.parsing import stripped_lines
+
+
+def parse(text):
+    return stripped_lines(text)
+
 
 def make_tree():
     return defaultdict(make_tree)
@@ -67,14 +73,3 @@ def part2(puzzle_input):
     total_space_used = get_dir_sizes(fs, sizes)
     min_diff = total_space_used - 40000000
     return min(s for s in sizes if s >= min_diff)
-   
-def main():
-    filename = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines(filename)
-
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-
-if __name__ == "__main__":
-    main()

@@ -3,8 +3,13 @@ Advent of Code 2022
 --- Day 4: Camp Cleanup ---
 """
 
-from pathlib import Path
-from aoc.utils.parsing import read_lines
+
+from aoc.utils.parsing import stripped_lines
+
+
+def parse(text):
+    return stripped_lines(text)
+
 
 def part1(puzzle_input):
     contained = 0
@@ -22,13 +27,3 @@ def part2(puzzle_input):
         if b >= c and a <= d:
             overlap += 1
     return overlap
-
-def main():
-    filename = Path(__file__).parent / "input.txt"
-    puzzle_input = read_lines(filename)
-
-    print(part1(puzzle_input))
-    print(part2(puzzle_input))
-
-if __name__ == "__main__":
-    main()
